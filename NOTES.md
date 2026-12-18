@@ -24,7 +24,9 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 | `Model\Validation` | `refus(...)` : tous les refus dans l'ordre de la procédure 2.4 ; `verifier(...)` : bungalow inconnu, R1, R3, R4 ; `verifierDates()` pour R1 ; `places()` pour la capacité ; `bungalow($db, $id)` : le bungalow, ou `null` s'il n'existe pas |
 | `Model\Tarif` | `coefficientSaison()` (R5), `estWeekend()` et `prixNuit()` (R6), `detailNuits()` : prix de chaque nuit, `contientHauteSaison()`, `sejourMinimal()` (R7) |
 | `Model\Devis` | `pourcentageDuree()` (R8), `pourcentageFidelite()` (R9), `remise()` (R10), `taxe()` (R11), `acompte()` (R12) ; `calculer()` assemble le devis |
+| `Model\Annulation` | `pourcentage()` : palier de pénalité, seuils doublés si l'arrivée est en haute saison (R13, R14) ; `calculer()` : jours avant l'arrivée, pénalité, remboursement et reste dû ; `annuler()` : refus éventuels puis suppression logique (`UPDATE`, statut `ANNULEE`) |
 | `Controller\DevisController` | Route `POST /devis` : refus, ou devis complet avec le détail nuit par nuit |
+| `Controller\AnnulationController` | Route `POST /annuler/@id` : annulation à la date du jour du formulaire, puis message avec la pénalité, le remboursement et le reste dû |
 
 **Traitement de `POST /devis`**
 
@@ -89,6 +91,13 @@ Cas de test choisis à partir de la table (une ligne = au moins un test, en test
    Dans le code : la non-applicabilité est traitée avant la comparaison (`pourcentageFidelite()` renvoie 0 en haute saison), la non-cumulabilité au moment du choix (`remise()` garde le plus grand pourcentage).
 4. La taxe de séjour (R11) n'est comptée que sur les **7 premières nuits**. Dans l'exemple F, le séjour dure 14 nuits pour 2 adultes : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar, et non 2 × 14 × 2 000 = 56 000 Ar. Les nuits 8 à 14 ne sont pas taxées, et les enfants sont exonérés.
    Dans le code : `taxe()` multiplie par `min($nbNuits, 7)`, et la taxe est ajoutée après la remise : elle n'est jamais remisée.
+5. Le 14 juillet est en saison moyenne (coefficient 120), le 15 juillet en haute saison (coefficient 150). R14 ne regarde que la **nuit d'arrivée** : pour une arrivée le 15 juillet, les seuils sont doublés. Annulé 13 jours avant, le séjour qui arrive le 14 juillet tombe dans la tranche « 7 à 13 jours » : 30 %. Celui qui arrive le 15 juillet tombe dans la tranche « 4 à 13 jours » des seuils doublés : 70 %. Un seul jour d'écart sur la date d'arrivée change la saison prise en compte, donc le palier.
+   Dans le code : `calculer()` appelle `Tarif::estHauteSaison($arrivee)` sur la seule date d'arrivée, et `pourcentage()` multiplie les seuils par 2 dans ce cas. À l'inverse, R7 et R9 regardent toutes les nuits (`contientHauteSaison()`).
+6. Avec un `DELETE`, la gérante perdrait :
+   - la **pénalité, le remboursement et le reste dû** : elle ne saurait plus ce qu'elle a rendu au client, ni ce qu'il lui doit encore (par exemple 182 200 Ar pour Rakoto s'il annule 5 jours avant) ;
+   - l'**historique du client** : nom, dates, montants versés et date d'annulation. Elle ne pourrait plus suivre ses annulations, ni justifier ce qu'elle a facturé en cas de litige.
+
+   C'est pourquoi l'annulation est une suppression logique : la ligne reste avec le statut `ANNULEE`. Elle ne bloque plus le bungalow, car `estLibre()` ne compte que les réservations `CONFIRMEE`, et elle ne compte pas comme séjour terminé pour la fidélité (R9).
 
 ## Bogue le plus instructif
 
