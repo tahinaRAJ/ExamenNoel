@@ -15,6 +15,12 @@
 | 4 | 18/12 11h58 | 1 | Fonction `trouver()` | `ea86c6d` | Bungalow 99 : refus | |
 | 5 | 18/12 12h06 | 1 | Contrôleur des devis | `be6da9c` | Relecture | |
 | 6 | 18/12 12h06 | 1 | Route `POST /devis` | `f02b218` | Vanille 2→4 mars : occupé (fermeture) | |
+| 7 | 18/12 13h22 | 2 | Séjours terminés (R9) | `12e8001` | Faly : 5 ; Rakoto : 2 ; `"  FALY@exemple.MG "` : 5 | |
+| 8 | 18/12 13h26 | 2 | Remises (R8 à R10) | `188adb6` | C : longue durée 10 % ; D : fidélité 8 % | |
+| 9 | 18/12 13h28 | 2 | Taxe de séjour (R11) | `a67eadb` | F (14 nuits) : 28 000 | |
+| 10 | 18/12 13h30 | 2 | Acompte (R12) | `08e0993` | A : 184 000 ; G : net entier | |
+| 11 | 18/12 13h32 | 2 | Calcul complet du devis | `5bd4a75` | Cas A à H : conformes | Vérifié avec un `Tarif` provisoire, à refaire avec celui de A |
+| 12 | 18/12 13h36 | 2 | Réponse à la question 3 | `be79d97` | Relecture | |
 
 ## Relectures croisées
 
@@ -30,6 +36,6 @@
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | `6212396` |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
