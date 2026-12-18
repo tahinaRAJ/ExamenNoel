@@ -49,6 +49,9 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 
    Condition unique : `arrivee1 < depart2 AND depart1 > arrivee2`. Deux périodes se chevauchent si chacune commence avant que l'autre finisse. Les comparaisons sont strictes : un départ et une arrivée le même jour ne se chevauchent pas.
 2. Le jour du départ n'est pas une nuit : le client qui part libère le bungalow le matin, il ne l'occupe plus la nuit suivante. Refuser une arrivée ce jour-là bloquerait une nuit libre et ferait perdre une location à la gérante. Exemple : Rakoto quitte Ylang le 14 janvier à 10 h, Rasoa arrive le 14 janvier à 14 h ; le ménage se fait entre les deux. C'est pourquoi la condition utilise des comparaisons strictes (`arrivee < depart_demande AND depart > arrivee_demande`) : avec `<=`, ces deux séjours seraient vus comme en conflit.
+3. **Non cumulable (R10, exemple C)** : Faly a droit à la remise de fidélité de 8 %, et le séjour de 7 nuits a droit à la remise de longue durée de 10 %. Les deux remises existent, mais on n'en garde qu'une : la plus forte (10 %). La fidélité est **écartée** parce qu'une autre remise la bat. Avec un séjour de 5 nuits (exemple D), elle serait appliquée.
+   **Non applicable (R9, exemple E)** : le séjour contient des nuits de haute saison (à partir du 15 juillet), donc la remise de fidélité **n'existe pas du tout** pour ce séjour, quel que soit le nombre de séjours terminés. Il n'y a rien à comparer : sans remise de longue durée (5 nuits), le client n'a aucune remise.
+   Dans le code : la non-applicabilité est traitée avant la comparaison (`pourcentageFidelite()` renvoie 0 en haute saison), la non-cumulabilité au moment du choix (`remise()` garde le plus grand pourcentage).
 
 ## Bogue le plus instructif
 
