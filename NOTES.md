@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** HAMIDULLAH Ayman Zara (A) et RAJAOBELINA Andriatahinasoa (B)
 **Groupe / classe :**
 
 ## Répartition du travail
