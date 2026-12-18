@@ -19,6 +19,10 @@
 | 7 | 11h55 | Claude Code, Opus 5.5 | Fonctions requises au niveau 1 (noms à convenir avec A) | Modifiée | Adapté à `Validation::verifier()` de A | Relecture avec A | — |
 | 8 | 13h00 | Claude Code, Opus 5.5 | Explication : étapes du niveau 2 pour la personne B | Gardée | Aucune | Relecture avec l'énoncé | — |
 | 9 | 13h20 | Claude Code, Opus 5.5 | Fonctions requises au niveau 2 (`Devis`, `sejoursTermines`) | Modifiée | Adapté à `Tarif::detailNuits()` et `contientHauteSaison()` de A | Relecture avec A | — |
+| 10 | 13h33 | Claude Code, Opus 5.5 | Explication : différence entre « non cumulable » (R10) et « non applicable » (R9) | Gardée | Aucune | Relecture des exemples C et E | `62344b1` |
+| 11 | 13h45 | Claude Code, Opus 5.5 | Correction : annulation d'une fusion de `personne-B` dans `dev` | Gardée | Aucune | `dev` revenu sur `origin/dev` | — |
+| 12 | 13h52 | Claude Code, Opus 5.5 | Correction : séjour minimal du 20 au 23 décembre attendu à 1 nuit par l'IA | Rejetée | Attendu corrigé à 3 nuits (haute saison dès le 15 décembre) | Relecture de R5 et R7, `Tarif::sejourMinimal()` : 3 | — |
+| 13 | 13h53 | Claude Code, Opus 5.5 | Explication : R7 et la haute saison de décembre | Gardée | Aucune | Relecture de R5 et R7 | — |
 
 ## Bilan personnel (trois à cinq lignes)
 
