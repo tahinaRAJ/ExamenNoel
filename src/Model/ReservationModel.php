@@ -7,9 +7,9 @@ class ReservationModel
 {
     private PDO $db;
 
-    public function __construct()
+    public function __construct(?PDO $db = null)
     {
-        $this->db = Base::ouvrir();
+        $this->db = $db ?? Base::ouvrir();
     }
 
     public function estLibre(int $idBungalow, string $arrivee, string $depart, ?int $ignorerId = null): bool
