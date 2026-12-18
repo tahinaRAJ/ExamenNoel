@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :* HAMIDULLAH Ayman Zara (A) et RAJAOBELINA Andriatahinasoa (B)**
-**Groupe / classe :P18/A**
+**Binôme :** HAMIDULLAH Ayman Zara (A) et RAJAOBELINA Andriatahinasoa (B)
+**Groupe / classe :** P18/A
 
 ## Répartition du travail
 
