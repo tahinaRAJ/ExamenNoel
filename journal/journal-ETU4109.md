@@ -19,7 +19,7 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `6308afb`, `f02b218` | Disponibilité correcte : comparaisons strictes, seulement `CONFIRMEE`, fermetures prises en compte, paramètres liés ; `ignorerId` vérifié (Ylang 10→14 libre en ignorant la n° 3, occupé sinon). Remarque : `ReservationModel` et `BungalowModel` ouvrent chacun leur propre connexion dans le constructeur ; pour R15, la vérification et l'insertion devront utiliser la même connexion dans la même transaction `BEGIN IMMEDIATE`, donc il faudra pouvoir passer le `PDO` au constructeur. Détail : le refus affiche « occupé » aussi pour une fermeture (Vanille 2→4 mars), « occupé ou fermé » serait plus clair | |
 | 2 | | | |
 | 3 | | | |
 
