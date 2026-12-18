@@ -28,6 +28,9 @@
 | 17 | 18/12 15h00 | 3 | Jeux d'essai du niveau 3 et capture d'une annulation | (ce commit) | Rakoto 27/12, 03/01, 05/01 conformes ; août 13/07, 28/07, 06/08, 07/08 conformes (réservation insérée directement, `/reserver` pas encore fait) ; refus : inconnue, déjà annulée, séjour terminé, date invalide ; après annulation, Ylang 10→14/01 de nouveau disponible ; séjour annulé non compté pour la fidélité | Capture `niveau3-annulation.png` |
 | 18 | 18/12 15h03 | 3 | Fusion de `personne-A` dans `dev` avec `/reserver` de B | `fbdddeb` | Réservation Vanille 10→15/08/2027 : net 1 458 000, taxe 20 000, versé 438 000 ; même séjour une 2e fois : refus ; annulations 13/07, 28/07, 06/08, 07/08 conformes ; réservation recréée après annulation : acceptée | Conflits sur `index.php` et `NOTES.md` : les deux routes et les deux lignes d'architecture gardées |
 | 19 | 18/12 15h05 | 3 | Capture d'une réservation | (ce commit) | Message de confirmation et réservation n° 11 dans le tableau | Capture `niveau3-reservation.png` |
+| 20 | 18/12 15h10 | Bonus | Bonus A : prochaine arrivée libre | `6b8fd95` | Ylang 4 nuits dès le 08/01/2027 : 16/01 ; Ylang 2 nuits : 08/01 ; Vanille 5 nuits dès le 27/02 : 08/03 ; Baobab 7 nuits dès le 01/02 : 09/02 ; Ylang fermé toute l'année : aucune ; bungalow 99, 0 nuit et date invalide : refus | Formulaire ajouté à la page ; recherche jamais avant la date du jour |
+| 21 | 18/12 15h10 | Bonus | Bonus B : déclencheur contre les chevauchements | `24776bc` | Deux `INSERT` directs : Ylang 16→18/01 accepté, Ylang 13→15/01 refusé avec `CHEVAUCHEMENT` | Même condition stricte que `estLibre()` |
+| 22 | 18/12 15h10 | Bonus | Bonus dans `NOTES.md` et réponse à la question bonus | `70fe61b` | — | Le déclencheur complète `BEGIN IMMEDIATE`, il ne le remplace pas |
 
 ## Relectures croisées
 
