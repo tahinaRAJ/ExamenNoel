@@ -28,6 +28,8 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 | `Controller\DevisController` | Route `POST /devis` : refus, ou devis complet avec le détail nuit par nuit |
 | `Controller\ReservationController` | Route `POST /reserver` : refait tous les contrôles et le devis, puis enregistre la réservation avec l'acompte versé |
 | `Controller\AnnulationController` | Route `POST /annuler/@id` : annulation à la date du jour du formulaire, puis message avec la pénalité, le remboursement et le reste dû |
+| `Model\Recherche` (bonus A) | `prochaineArrivee($db, $idBungalow, $nuits, $debut)` : première arrivée libre pour ces nuits consécutives, ou `null` dans un horizon d'un an |
+| `Controller\RechercheController` (bonus A) | Route `POST /prochaine-arrivee` : contrôle du bungalow, du nombre de nuits et de la date, puis message avec la date trouvée ou « aucune » |
 
 **Traitement de `POST /devis`**
 
@@ -114,6 +116,24 @@ Cas de test choisis à partir de la table (une ligne = au moins un test, en test
    Chaque vérification est juste au moment où elle est faite, mais rien n'empêche l'autre client d'insérer entre la vérification et l'insertion.
    **Avec `BEGIN IMMEDIATE`** : le client 1 prend le verrou d'écriture de la base **avant** de vérifier. Le client 2 ne peut pas commencer sa propre transaction tant que le client 1 n'a pas fait `COMMIT` ou `ROLLBACK` : il attend (ou reçoit « database is locked »). Quand il passe enfin, sa vérification voit la réservation du client 1 et répond « occupé ». Vérification et insertion forment un bloc que personne ne peut couper. Un `BEGIN` simple ne suffit pas : il ne prend le verrou qu'au premier `INSERT`, donc après la vérification.
    Démonstration : `php concurrence.php` (cas (a) sans verrou : 2 réservations ; cas (b) avec `reserver()` : le client 2 est refusé, 1 seule réservation).
+
+## Bonus
+
+**Bonus A : prochaine arrivée libre.** Un formulaire « Prochaine arrivée libre » sur la page : bungalow, nombre de nuits, date de début. `Recherche::prochaineArrivee()` essaie chaque date d'arrivée à partir du début (jamais avant la date du jour) et s'arrête à la première où `estLibre()` ne trouve aucun conflit sur toutes les nuits du séjour. Au-delà d'un an, la réponse est « aucune dans l'année ».
+Vérifié : Ylang 4 nuits à partir du 8 janvier 2027 → 16 janvier (après Rakoto puis Rasoa) ; Ylang 2 nuits → 8 janvier ; Vanille 5 nuits à partir du 27 février → 8 mars (fermeture) ; Baobab 7 nuits à partir du 1er février → 9 février (après Faly) ; Ylang fermé sur toute l'année → aucune.
+
+**Bonus B : la base se défend elle-même.** `bonus-declencheur.sql` crée un déclencheur `refus_chevauchement` (`BEFORE INSERT`) : si la nouvelle réservation est `CONFIRMEE` et qu'une autre réservation `CONFIRMEE` du même bungalow a au moins une nuit en commun (même condition stricte que `estLibre()`), l'insertion est annulée avec le message `CHEVAUCHEMENT`.
+Démonstration : `sqlite3 :memory: ".read schema.sql" ".read seed.sql" ".read bonus-declencheur.sql"`. Le premier `INSERT` direct (Ylang du 16 au 18 janvier 2027, arrivée le jour du départ de Rasoa Miora) passe ; le second (Ylang du 13 au 15 janvier, nuits de Rakoto) est refusé : `Runtime error: CHEVAUCHEMENT`. Il ne reste qu'une réservation de plus en base.
+
+**Question bonus : le déclencheur rend-il `BEGIN IMMEDIATE` inutile ?** Non, les deux se complètent.
+- **Ce que le déclencheur apporte** : le contrôle est fait par la base, dans la même instruction que l'insertion. Même un `INSERT` écrit à la main ou par un autre programme est refusé, et deux insertions simultanées ne peuvent pas passer toutes les deux, car SQLite n'écrit qu'une instruction à la fois.
+- **Pourquoi `BEGIN IMMEDIATE` reste utile** :
+  - avec la transaction, le second client reçoit un refus propre (« Bungalow indisponible »). Sans elle, il ne serait arrêté qu'au moment de l'`INSERT`, par une exception SQL qu'il faudrait intercepter et traduire ;
+  - le déclencheur ne contrôle que les réservations. Les fermetures, la validité des dates, la capacité ou le séjour minimal restent vérifiés par l'application ;
+  - le déclencheur ne porte que sur `INSERT`. Une réservation annulée qu'on repasserait en `CONFIRMEE` par un `UPDATE` ne serait pas contrôlée ;
+  - la transaction garde ensemble la vérification, le calcul et l'insertion : l'acompte enregistré correspond bien à l'état de la base au moment de la réservation.
+
+  Le déclencheur est donc une **défense en profondeur** : une dernière barrière si l'application se trompe ou si quelqu'un écrit directement dans la base, mais il ne remplace pas la transaction de `reserver()`.
 
 ## Bogue le plus instructif
 
