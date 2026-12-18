@@ -11,8 +11,6 @@ class BungalowModel
     {
         $this->db = Base::ouvrir();
     }
-
-    /** Le bungalow (id, nom, capacite, prix_base), ou null s'il n'existe pas. */
     public function trouver(int $id): ?array
     {
         $req = $this->db->prepare('SELECT * FROM bungalow WHERE id = :id');
