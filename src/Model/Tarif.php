@@ -37,4 +37,22 @@ final class Tarif {
         }
         return false;
     }
+
+    public static function estWeekend (string $nuit) : bool {
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+        return $jourSemaine === 5 || $jourSemaine === 6;
+    }
+
+    public static function prixNuit (int $base, string $nuit) : int {
+        $weekend = self::estWeekend($nuit) ? self::WEEKEND : 100;
+        return intdiv($base * self::coefficientSaison($nuit) * $weekend + 5000, 10000);
+    }
+
+    public static function detailNuits(int $base, string $arrivee, string $depart) : array {
+        $detail = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail [] = [$nuit, self::prixNuit($base, $nuit)];
+        }
+        return $detail;
+    }
 }
