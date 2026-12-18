@@ -14,7 +14,7 @@ final class Validation {
         }
 
         if (Dates::lire($arrivee) === null || Dates::lire($depart) === null) {
-            return 'Date invalide : il faut une date réelle au format AAAA-MM-JJ';
+            return 'Date invalide : il faut une date réelle au format AAAA-MM-JJ.';
         }
 
         if ($arrivee < $jour) {
@@ -42,7 +42,7 @@ final class Validation {
         $erreurs = [];
 
         if (Dates::ecartJours($demande['arrivee'], $demande['depart']) > self::NUITS_MAX) {
-            $erreurs [] = 'Séjours trop long : ' . self::NUITS_MAX . ' nuits au plus';
+            $erreurs [] = 'Séjour trop long : ' . self::NUITS_MAX . ' nuits au plus.';
         }
 
         if ($demande['adultes'] < 1) {
@@ -50,9 +50,21 @@ final class Validation {
         }
 
         if ($demande['enfants'] < 0) {
-            $erreurs [] = 'Le nombre d\' enfants ne peut pas être négatif.';
+            $erreurs [] = 'Le nombre d\'enfants ne peut pas être négatif.';
+        }
+
+        $places = self::places($demande['adultes'], $demande['enfants']);
+
+        if ($places > (int) $bungalow['capacite']) {
+            $erreurs [] = sprintf('Capacité dépassée : %d places demandées pour %d.', $places, $bungalow['capacite']);
         }
 
         return $erreurs;
     }
+
+    public static function places (int $adultes, int $enfants) : int {
+        return $adultes + intdiv($enfants + 1, 2);
+    }
+
+
 }
