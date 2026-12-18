@@ -11,7 +11,7 @@ final class Tarif {
     public const BASSE = 100;
     public const WEEKEND = 120;
 
-    public static function coefficientSaison (string $nuit) : nuit {
+    public static function coefficientSaison (string $nuit) : int {
         $md = substr($nuit, 5);
 
         if (($md >= '07-15' && $md <= '09-15') || $md >= '12-15' || $md <= '01-05') {
