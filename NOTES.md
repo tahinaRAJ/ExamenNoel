@@ -20,11 +20,12 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 | `Base` (fournie) | Connexion SQLite, création de la base au premier appel |
 | `Dates` (fournie) | Outils de dates : lecture, écart en jours, ajout, liste des nuits |
 | `Model\BungalowModel` | `trouver($id)` : le bungalow, ou `null` s'il n'existe pas |
-| `Model\ReservationModel` | `estLibre(...)` : disponibilité (R2) en une requête SQL, réservations `CONFIRMEE` et fermetures, avec `$ignorerId` ; `sejoursTermines($email, $jour)` : séjours terminés du client (R9) |
+| `Model\ReservationModel` | `estLibre(...)` : disponibilité (R2) en une requête SQL, réservations `CONFIRMEE` et fermetures, avec `$ignorerId` ; `sejoursTermines($email, $jour)` : séjours terminés du client (R9) ; `reserver(...)` : vérification et insertion dans une transaction `BEGIN IMMEDIATE` (R15) ; connexion PDO optionnelle dans le constructeur |
 | `Model\Validation` | `refus(...)` : tous les refus dans l'ordre de la procédure 2.4 ; `verifier(...)` : bungalow inconnu, R1, R3, R4 ; `verifierDates()` pour R1 ; `places()` pour la capacité ; `bungalow($db, $id)` : le bungalow, ou `null` s'il n'existe pas |
 | `Model\Tarif` | `coefficientSaison()` (R5), `estWeekend()` et `prixNuit()` (R6), `detailNuits()` : prix de chaque nuit, `contientHauteSaison()`, `sejourMinimal()` (R7) |
 | `Model\Devis` | `pourcentageDuree()` (R8), `pourcentageFidelite()` (R9), `remise()` (R10), `taxe()` (R11), `acompte()` (R12) ; `calculer()` assemble le devis |
 | `Controller\DevisController` | Route `POST /devis` : refus, ou devis complet avec le détail nuit par nuit |
+| `Controller\ReservationController` | Route `POST /reserver` : refait tous les contrôles et le devis, puis enregistre la réservation avec l'acompte versé |
 
 **Traitement de `POST /devis`**
 
@@ -75,6 +76,21 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
    Dans le code : la non-applicabilité est traitée avant la comparaison (`pourcentageFidelite()` renvoie 0 en haute saison), la non-cumulabilité au moment du choix (`remise()` garde le plus grand pourcentage).
 4. La taxe de séjour (R11) n'est comptée que sur les **7 premières nuits**. Dans l'exemple F, le séjour dure 14 nuits pour 2 adultes : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar, et non 2 × 14 × 2 000 = 56 000 Ar. Les nuits 8 à 14 ne sont pas taxées, et les enfants sont exonérés.
    Dans le code : `taxe()` multiplie par `min($nbNuits, 7)`, et la taxe est ajoutée après la remise : elle n'est jamais remisée.
+
+7. **Séquence qui produit une double réservation** (deux clients, même bungalow, mêmes dates) :
+
+   ```
+   Client 1                          Client 2
+   SELECT conflits → 0 (libre)
+                                     SELECT conflits → 0 (libre)
+   INSERT réservation
+                                     INSERT réservation   ← personne ne revérifie
+   => deux réservations CONFIRMEE qui se chevauchent
+   ```
+
+   Chaque vérification est juste au moment où elle est faite, mais rien n'empêche l'autre client d'insérer entre la vérification et l'insertion.
+   **Avec `BEGIN IMMEDIATE`** : le client 1 prend le verrou d'écriture de la base **avant** de vérifier. Le client 2 ne peut pas commencer sa propre transaction tant que le client 1 n'a pas fait `COMMIT` ou `ROLLBACK` : il attend (ou reçoit « database is locked »). Quand il passe enfin, sa vérification voit la réservation du client 1 et répond « occupé ». Vérification et insertion forment un bloc que personne ne peut couper. Un `BEGIN` simple ne suffit pas : il ne prend le verrou qu'au premier `INSERT`, donc après la vérification.
+   Démonstration : `php concurrence.php` (cas (a) sans verrou : 2 réservations ; cas (b) avec `reserver()` : le client 2 est refusé, 1 seule réservation).
 
 ## Bogue le plus instructif
 
