@@ -57,4 +57,32 @@ class Devis
         return min($net, intdiv($net * 30 + 99999, 100000) * 1000);
     }
 
+    public static function calculer(array $bungalow, array $demande, string $jour): array
+    {
+        $detail = Tarif::detailNuits((int) $bungalow['prix_base'], $demande['arrivee'], $demande['depart']);
+        $nbNuits = count($detail);
+        $sousTotal = array_sum(array_column($detail, 1));
+
+        $hauteSaison = Tarif::contientHauteSaison(Dates::nuits($demande['arrivee'], $demande['depart']));
+        $sejours = (new ReservationModel())->sejoursTermines($demande['email'], $jour);
+
+        $remise = self::remise(
+            $sousTotal,
+            self::pourcentageDuree($nbNuits),
+            self::pourcentageFidelite($sejours, $hauteSaison)
+        );
+        $net = $sousTotal - $remise['montant'];
+        $taxe = self::taxe($demande['adultes'], $nbNuits);
+
+        return [
+            'nuits' => $nbNuits,
+            'sous_total' => $sousTotal,
+            'remise' => $remise,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $net + $taxe,
+            'acompte' => self::acompte($net, $demande['arrivee'], $jour),
+            'detail' => $detail,
+        ];
+    }
 }
