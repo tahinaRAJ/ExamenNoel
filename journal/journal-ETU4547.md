@@ -14,7 +14,7 @@
 | 3 | 18/12 11h57 | 1 | Modèle Bungalow | `1b1d74d` | Relecture | |
 | 4 | 18/12 11h58 | 1 | Fonction `trouver()` | `ea86c6d` | Bungalow 99 : refus | |
 | 5 | 18/12 12h06 | 1 | Contrôleur des devis | `be6da9c` | Relecture | |
-| 6 | 18/12 12h06 | 1 | Route `POST /devis` | `f02b218` | Vanille 2→4 mars : occupé (fermeture) | |
+| 6 | 18/12 12h06 | 1 | Route `POST /devis` | `f02b218` | Vanille 2→4 mars : occupé (fermeture) | Dépend de `Validation.php` (branche `personne-A`) : à fusionner dans `dev`, sinon `POST /devis` renvoie une erreur 500 |
 
 ## Relectures croisées
 
