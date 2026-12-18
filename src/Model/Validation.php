@@ -27,10 +27,10 @@ final class Validation {
 
         $minimum = Tarif::sejourMinimal($nuits);
         if (count($nuits) < $minimum) {
-            $erreurs[] = sprintf('Séjour trop court : %d minimum pour ces dates.', $minimum);
+            $erreurs[] = sprintf('Séjour trop court : %d nuits minimum pour ces dates.', $minimum);
         }
 
-        if (!ReservationModel::estLibre($db, $demande['id_bungalow'], $demande['arrivee'])) {
+        if (!(new ReservationModel())->estLibre($demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
             $erreurs[] = 'Bungalow indisponible : déjà réservé ou fermé sur cette période.';
         }
         return $erreurs;
