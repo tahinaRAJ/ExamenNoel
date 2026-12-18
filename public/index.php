@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Controller\DevisController;
 use Bungalows\Controller\ReservationController;
 use Bungalows\Controller\AnnulationController;
+use Bungalows\Controller\RechercheController;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -57,5 +58,6 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', [DevisController::class, 'devis']);
 Flight::route('POST /reserver', [ReservationController::class, 'reserver']);
 Flight::route('POST /annuler/@id', [AnnulationController::class, 'annuler']);
+Flight::route('POST /prochaine-arrivee', [RechercheController::class, 'prochaineArrivee']);
 
 Flight::start();
