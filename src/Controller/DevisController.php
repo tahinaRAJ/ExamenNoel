@@ -1,8 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Bungalows\Controller;
-use Bungalows\Model\BungalowModel;
-use Bungalows\Model\ReservationModel;
+use Bungalows\Base;
 use Bungalows\Model\Validation;
 class DevisController
 {
@@ -10,12 +9,9 @@ class DevisController
     {
         $demande = demande();
         $jour = jourDuFormulaire();
-        $bungalow = (new BungalowModel())->trouver($demande['id_bungalow']);
 
-        $erreurs = Validation::verifier($demande, $bungalow, $jour);
-        if ($erreurs === [] && !(new ReservationModel())->estLibre($demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
-            $erreurs[] = 'Le bungalow ' . $bungalow['nom'] . ' est occupé sur cette période.';
-        }
+        // R1, R3, R4 puis, si la demande est valide, R7 et R2 (procédure 2.4)
+        $erreurs = Validation::refus(Base::ouvrir(), $demande, $jour);
 
         page([
             'saisie' => $demande,

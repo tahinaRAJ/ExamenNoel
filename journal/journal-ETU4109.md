@@ -12,6 +12,13 @@
 | 1 | 18/12 11h57 | 1 | Contrôle des dates (R1) | `0519089` | 2027-02-30 : refus date invalide ; 2027-2-10 : refus ; 10→10 : refus départ ; arrivée 2026-12-10 : refus passé ; arrivée le jour même : acceptée | Bogue trouvé avant le commit : l'arrivée était testée deux fois et le départ jamais, corrigé |
 | 2 | 18/12 12h05 | 1 | Durée et adulte (R4) | `29b1698` | 10/02→13/03 (31 nuits) : refus ; 10/02→12/03 (30 nuits) : accepté ; Vanille 0/1 : refus adulte | Ajout du refus des enfants négatifs (cas limite, envoi par curl) |
 | 3 | 18/12 12h15 | 1 | Capacité (R3) | `3b50fef` | Ylang 2/1 : refus (3 pour 2) ; Vanille 2/4 : accepté ; Vanille 2/5 : refus (5 pour 4) | Arrondi supérieur avec intdiv(enfants + 1, 2) ; fautes des messages corrigées |
+| 4 | 18/12 13h14 | 2 | Coefficient de saison (R5) | `391a08a` | 14/07 : 120 ; 15/07 : 150 ; 15/09 : 150 ; 16/09 : 120 ; 15/12 : 150 ; 05/01 : 150 ; 06/01 : 100 | Haute saison d'hiver à cheval sur deux années : condition avec OU |
+| 5 | 18/12 13h22 | 2 | Week-end et prix d'une nuit (R6) | `4ea46aa` | Vanille : jeudi 04/02/2027 180 000 ; vendredi 05/02/2027 216 000 ; vendredi 16/07/2027 324 000 | Arrondi avec intdiv(… + 5000, 10000), sans float |
+| 6 | 18/12 13h31 | 2 | Correction du type de retour de `coefficientSaison` | `d6336e4` | Toutes les saisons et tous les prix de nuit : corrects | Bogue : type `nuit` au lieu de `int`, tout le niveau 2 plantait ; repéré par le script de vérification |
+| 7 | 18/12 13h31 | 2 | Calcul du séjour minimal (R7) | `9652555` | 24→27/12/2027 : 5 ; 14→16/07/2027 : 3 ; 20→23/12/2027 : 3 | Bogue corrigé : borne de Noël écrite `12-14` au lieu de `12-24` |
+| 8 | 18/12 13h36 | 2 | Contrôle du séjour minimal dans `refus()` | `31003b9` | — | R7 et R2 contrôlés seulement si la demande est valide, refus cumulables |
+| 9 | 18/12 13h39 | 2 | Correction de l'appel de disponibilité dans `refus()` | `7e9f403` | `refus()` ne plante plus | `estLibre` appelé en statique et sans la date de départ ; message « nuits minimum » complété |
+| 10 | 18/12 13h40 | 2 | Branchement de `refus()` dans `POST /devis` | `f136604` | 15 essais du niveau 1 toujours conformes ; Vanille 24→27/12/2027 : refus 5 nuits ; 14→16/07/2027 : refus 3 nuits ; 20→23/12/2027 : accepté | Le contrôleur appelait `verifier()` seul, R7 ne s'affichait jamais |
 
 ## Relectures croisées
 
