@@ -55,9 +55,23 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
+| Jours avant l'arrivée (J) | Arrivée hors haute saison | Arrivée en haute saison |
 |---|---|---|
-| | | |
+| J ≥ 28 | 0 % | 0 % |
+| 14 ≤ J ≤ 27 | 0 % | 30 % |
+| 7 ≤ J ≤ 13 | 30 % | 70 % |
+| 4 ≤ J ≤ 6 | 70 % | 70 % |
+| 2 ≤ J ≤ 3 | 70 % | 100 % |
+| J = 0 ou 1 | 100 % | 100 % |
+| J < 0 (arrivée dépassée, séjour en cours) | 100 % | 100 % |
+| Date d'annulation ≥ départ | Refus (séjour terminé) | Refus (séjour terminé) |
+
+Haute saison = la nuit d'arrivée a le coefficient 150 (R14). Seule la nuit d'arrivée compte.
+
+Cas de test choisis à partir de la table (une ligne = au moins un test, en testant les bornes) :
+- hors haute : J = 14 → 0 % ; J = 7 → 30 % ; J = 5 → 70 % (Rakoto, jeux d'essai du sujet) ;
+- haute : J = 28 → 0 % ; J = 13 → 70 % ; J = 4 → 70 % ; J = 3 → 100 % (Vanille 10 → 15 août 2027).
+
 
 ## Réponses aux questions
 
