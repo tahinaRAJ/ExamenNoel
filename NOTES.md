@@ -22,9 +22,23 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 | `Base` (fournie) | Connexion SQLite, création de la base au premier appel |
 | `Dates` (fournie) | Outils de dates : lecture, écart en jours, ajout, liste des nuits |
 | `Model\BungalowModel` | `trouver($id)` : le bungalow, ou `null` s'il n'existe pas |
-| `Model\ReservationModel` | `estLibre(...)` : disponibilité (R2) en une requête SQL, réservations `CONFIRMEE` et fermetures, avec `$ignorerId` |
-| `Model\Validation` | `verifier(...)` : refus de la demande (bungalow inconnu, R1, R3, R4) ; `places()` pour la capacité |
-| `Controller\DevisController` | Route `POST /devis` : validation, puis disponibilité si la demande est valide, puis affichage |
+| `Model\ReservationModel` | `estLibre(...)` : disponibilité (R2) en une requête SQL, réservations `CONFIRMEE` et fermetures, avec `$ignorerId` ; `sejoursTermines($email, $jour)` : séjours terminés du client (R9) |
+| `Model\Validation` | `refus(...)` : tous les refus dans l'ordre de la procédure 2.4 ; `verifier(...)` : bungalow inconnu, R1, R3, R4 ; `places()` pour la capacité |
+| `Model\Tarif` | `coefficientSaison()` (R5), `estWeekend()` et `prixNuit()` (R6), `detailNuits()` : prix de chaque nuit, `contientHauteSaison()`, `sejourMinimal()` (R7) |
+| `Model\Devis` | `pourcentageDuree()` (R8), `pourcentageFidelite()` (R9), `remise()` (R10), `taxe()` (R11), `acompte()` (R12) ; `calculer()` assemble le devis |
+| `Controller\DevisController` | Route `POST /devis` : refus, ou devis complet avec le détail nuit par nuit |
+
+**Traitement de `POST /devis`**
+
+1. `Validation::refus()` : bungalow inconnu, puis dates (R1, refus affiché seul), puis durée, adulte et capacité (R4, R3, refus cumulés).
+2. Si la demande est valide : séjour minimal (R7) et disponibilité (R2), les deux refus peuvent s'afficher ensemble.
+3. Sans refus : `Devis::calculer()` : nuits → prix de chaque nuit → sous-total → remise la plus forte → net → taxe → total → acompte.
+
+**Choix communs**
+
+- Montants en entiers, arrondis avec `intdiv` : aucun `float`.
+- La date du jour est toujours un paramètre (champ « Date du jour » du formulaire), jamais `date()` dans une règle.
+- Requêtes SQL avec paramètres liés ; la disponibilité est une seule requête qui compte les conflits.
 
 ## Cas limites repérés (au moins 5)
 
