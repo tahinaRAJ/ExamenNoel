@@ -19,6 +19,8 @@
 | 8 | 18/12 13h36 | 2 | Contrôle du séjour minimal dans `refus()` | `31003b9` | — | R7 et R2 contrôlés seulement si la demande est valide, refus cumulables |
 | 9 | 18/12 13h39 | 2 | Correction de l'appel de disponibilité dans `refus()` | `7e9f403` | `refus()` ne plante plus | `estLibre` appelé en statique et sans la date de départ ; message « nuits minimum » complété |
 | 10 | 18/12 13h40 | 2 | Branchement de `refus()` dans `POST /devis` | `f136604` | 15 essais du niveau 1 toujours conformes ; Vanille 24→27/12/2027 : refus 5 nuits ; 14→16/07/2027 : refus 3 nuits ; 20→23/12/2027 : accepté | Le contrôleur appelait `verifier()` seul, R7 ne s'affichait jamais |
+| 11 | 18/12 14h04 | 2 | Affichage du devis complet dans `POST /devis` | `9c71b77` | — | L'appel à `Devis::calculer()` ne suivait pas la signature de B : erreur 500 sur toute demande valide |
+| 12 | 18/12 14h06 | 2 | Correction de l'appel au calcul du devis | `e0acb1d` | Exemples A, B, C, D, D2, E, F, G, H du sujet : nuits, sous-total, remise, net, taxe, acompte conformes ; prix des nuits 180 000 / 216 000 / 324 000 ; séjour minimal 24→27/12 refus, 14→16/07 refus, 20→23/12 accepté ; refus du niveau 1 toujours affichés | Lignes du devis construites à partir du résultat de `Devis::calculer()` ; capture `niveau2-devis-fidelite.png` (exemple D) |
 
 ## Relectures croisées
 
