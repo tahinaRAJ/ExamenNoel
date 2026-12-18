@@ -19,7 +19,7 @@
 | 8 | 18/12 13h26 | 2 | Remises (R8 à R10) | `188adb6` | C : longue durée 10 % ; D : fidélité 8 % | |
 | 9 | 18/12 13h28 | 2 | Taxe de séjour (R11) | `a67eadb` | F (14 nuits) : 28 000 | |
 | 10 | 18/12 13h30 | 2 | Acompte (R12) | `08e0993` | A : 184 000 ; G : net entier | |
-| 11 | 18/12 13h32 | 2 | Calcul complet du devis | `5bd4a75` | Cas A à H : conformes | Vérifié avec un `Tarif` provisoire, à refaire avec celui de A |
+| 11 | 18/12 13h32 | 2 | Calcul complet du devis | `5bd4a75` | Cas A à H : conformes | |
 | 12 | 18/12 13h36 | 2 | Réponse à la question 3 | `be79d97` | Relecture | |
 
 ## Relectures croisées
