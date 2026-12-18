@@ -23,6 +23,10 @@
 | 11 | 13h45 | Claude Code, Opus 5.5 | Correction : annulation d'une fusion de `personne-B` dans `dev` | Gardée | Aucune | `dev` revenu sur `origin/dev` | — |
 | 12 | 13h52 | Claude Code, Opus 5.5 | Correction : séjour minimal du 20 au 23 décembre attendu à 1 nuit par l'IA | Rejetée | Attendu corrigé à 3 nuits (haute saison dès le 15 décembre) | Relecture de R5 et R7, `Tarif::sejourMinimal()` : 3 | — |
 | 13 | 13h53 | Claude Code, Opus 5.5 | Explication : R7 et la haute saison de décembre | Gardée | Aucune | Relecture de R5 et R7 | — |
+| 14 | 14h30 | Claude Code, Opus 5.5 | Démarche : étapes du niveau 3 pour la personne B (réservation sûre, route, concurrence) | Gardée | Aucune | Relecture avec l'énoncé (section 5) | — |
+| 15 | 14h33 | Claude Code, Opus 5.5 | Explication : règles du niveau 3 à ma charge (R15, R9) et rôle de `BEGIN IMMEDIATE` | Gardée | Aucune | Relecture de R9, R15 et de la procédure 2.4 | — |
+| 16 | 15h00 | Claude Code, Opus 5.5 | Démarche : étapes restantes pour terminer le projet (relecture, journaux, étiquette `niveau-3`) | Gardée | Aucune | Relecture avec la liste de livraison (section 7) | — |
+| 17 | 15h40 | Claude Code, Opus 5.5 | Vérification de tout le projet, bonus compris | Gardée | Aucune | 45 essais conformes ; bonus A : Ylang 3 nuits dès le 8 janvier, arrivée le 18 ; bonus B : second `INSERT` refusé avec `CHEVAUCHEMENT` (copie de la base) | — |
 
 ## Bilan personnel (trois à cinq lignes)
 
