@@ -33,4 +33,19 @@ class ReservationModel
         ]);
         return (int) $req->fetchColumn() === 0;
     }
+
+    public function sejoursTermines(string $email, string $jour): int
+    {
+        $sql = 'SELECT COUNT(*) FROM reservation
+                 WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+                   AND statut = \'CONFIRMEE\'
+                   AND depart <= :jour';
+
+        $req = $this->db->prepare($sql);
+        $req->execute([
+            'email' => $email,
+            'jour' => $jour,
+        ]);
+        return (int) $req->fetchColumn();
+    }
 }
