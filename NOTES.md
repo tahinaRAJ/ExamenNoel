@@ -13,8 +13,6 @@
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
-
 Les routes sont déclarées dans `public/index.php` et appellent un contrôleur. Les classes sont dans `src/` (espace de noms `Bungalows`).
 
 | Classe | Rôle |
@@ -23,7 +21,7 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 | `Dates` (fournie) | Outils de dates : lecture, écart en jours, ajout, liste des nuits |
 | `Model\BungalowModel` | `trouver($id)` : le bungalow, ou `null` s'il n'existe pas |
 | `Model\ReservationModel` | `estLibre(...)` : disponibilité (R2) en une requête SQL, réservations `CONFIRMEE` et fermetures, avec `$ignorerId` ; `sejoursTermines($email, $jour)` : séjours terminés du client (R9) |
-| `Model\Validation` | `refus(...)` : tous les refus dans l'ordre de la procédure 2.4 ; `verifier(...)` : bungalow inconnu, R1, R3, R4 ; `places()` pour la capacité |
+| `Model\Validation` | `refus(...)` : tous les refus dans l'ordre de la procédure 2.4 ; `verifier(...)` : bungalow inconnu, R1, R3, R4 ; `verifierDates()` pour R1 ; `places()` pour la capacité ; `bungalow($db, $id)` : le bungalow, ou `null` s'il n'existe pas |
 | `Model\Tarif` | `coefficientSaison()` (R5), `estWeekend()` et `prixNuit()` (R6), `detailNuits()` : prix de chaque nuit, `contientHauteSaison()`, `sejourMinimal()` (R7) |
 | `Model\Devis` | `pourcentageDuree()` (R8), `pourcentageFidelite()` (R9), `remise()` (R10), `taxe()` (R11), `acompte()` (R12) ; `calculer()` assemble le devis |
 | `Controller\DevisController` | Route `POST /devis` : refus, ou devis complet avec le détail nuit par nuit |
@@ -44,7 +42,16 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Date qui n'existe pas (`2027-02-30`) ou mal écrite (`2027-2-10`), impossible à saisir dans le champ date | Refusée comme date invalide, et ce refus est le seul affiché | Requête `curl` sur `POST /devis` : un seul message « Date invalide » |
+| 2 | R1 | Arrivée le jour même (arrivée = date du jour) | Acceptée : seule une arrivée strictement avant la date du jour est refusée (`$arrivee < $jour`) | Baobab du 18 au 20 décembre 2026, date du jour 2026-12-18 : demande acceptable |
+| 3 | R3 | Nombre d'enfants impair | Arrondi à la place supérieure sans `float` : `intdiv(enfants + 1, 2)`, un enfant seul occupe une place | Ylang 2 adultes / 1 enfant : refus (3 places pour 2) ; Vanille 2 / 5 : refus (5 places pour 4) |
+| 4 | R3 | Nombre d'enfants négatif : le champ a `min="0"`, mais une requête `curl` peut envoyer `-2` | Refus explicite : sinon `-2` enfants diminueraient le nombre de places | `curl` Ylang 3 adultes / -2 enfants : refus des enfants et de la capacité |
+| 5 | R4 | Séjour d'exactement 30 nuits | Accepté : le refus ne commence qu'au-delà de 30 nuits | Vanille du 10 février au 12 mars 2027 : accepté ; jusqu'au 13 mars (31 nuits) : refus |
+| 6 | R2 | Arrivée le jour du départ d'un autre client | Acceptée grâce aux comparaisons strictes de la requête | Ylang du 16 au 18 janvier 2027 (départ de Rasoa Miora le 16) : accepté ; du 13 au 15 : refus |
+| 7 | R2 | Bornes de la fermeture de Vanille (1er mars inclus, 8 mars exclu) | Même règle que pour une réservation : départ le 1er mars et arrivée le 8 mars permis | Vanille 27 février → 1er mars et 8 → 10 mars : acceptés ; 2 → 4 mars : refus |
+| 8 | R5 | Haute saison d'hiver à cheval sur deux années (15 décembre → 5 janvier) | Comparaison sur « MM-JJ » avec un OU : `>= '12-15'` ou `<= '01-05'` | 15/12 et 05/01 : coefficient 150 ; 14/12 et 06/01 : 100 ; exemple H du sujet conforme |
+| 9 | R7 | Séjour du 20 au 23 décembre : haute saison, mais aucune nuit entre le 24 décembre et le 1er janvier | Minimum de 3 nuits et non de 5 : accepté | Jeu d'essai du sujet : accepté ; 24 → 27 décembre : refus (5 nuits) |
+| 10 | R9 | Courriel saisi en majuscules ou avec des espaces (`  FALY@Exemple.MG `) | Même client : comparaison sur `LOWER(TRIM(email))` | `sejoursTermines()` : 5 séjours terminés dans les deux cas |
 
 ## Table de décision de l'annulation
 
@@ -66,7 +73,13 @@ Les routes sont déclarées dans `public/index.php` et appellent un contrôleur.
 3. **Non cumulable (R10, exemple C)** : Faly a droit à la remise de fidélité de 8 %, et le séjour de 7 nuits a droit à la remise de longue durée de 10 %. Les deux remises existent, mais on n'en garde qu'une : la plus forte (10 %). La fidélité est **écartée** parce qu'une autre remise la bat. Avec un séjour de 5 nuits (exemple D), elle serait appliquée.
    **Non applicable (R9, exemple E)** : le séjour contient des nuits de haute saison (à partir du 15 juillet), donc la remise de fidélité **n'existe pas du tout** pour ce séjour, quel que soit le nombre de séjours terminés. Il n'y a rien à comparer : sans remise de longue durée (5 nuits), le client n'a aucune remise.
    Dans le code : la non-applicabilité est traitée avant la comparaison (`pourcentageFidelite()` renvoie 0 en haute saison), la non-cumulabilité au moment du choix (`remise()` garde le plus grand pourcentage).
+4. La taxe de séjour (R11) n'est comptée que sur les **7 premières nuits**. Dans l'exemple F, le séjour dure 14 nuits pour 2 adultes : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar, et non 2 × 14 × 2 000 = 56 000 Ar. Les nuits 8 à 14 ne sont pas taxées, et les enfants sont exonérés.
+   Dans le code : `taxe()` multiplie par `min($nbNuits, 7)`, et la taxe est ajoutée après la remise : elle n'est jamais remisée.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+**Symptôme :** après l'ajout du devis complet, toute demande valide sur `POST /devis` renvoyait une erreur 500, alors que les refus s'affichaient normalement.
+**Cause :** le contrôleur appelait `Devis::calculer($db, $demande, $bungalow, $jour)` et lisait `$devis['lignes']`, alors que la méthode attend `($bungalow, $demande, $jour)` et renvoie `nuits`, `sous_total`, `remise`, etc. Avec `strict_types`, PHP refuse un `PDO` à la place du tableau du bungalow (`TypeError`).
+**Correction :** appel dans le bon ordre, et lignes du devis construites à partir du résultat de `calculer()` (commit `e0acb1d`) ; les exemples A à H du sujet sont ensuite tous conformes.
+**Ce qu'on en retient :** le sujet demande de convenir des noms des méthodes avant le niveau 2. On l'avait fait pour `detailNuits()`, mais pas pour la signature de `calculer()`.
+**Autre bogue du même genre :** le type de retour `nuit` au lieu de `int` dans `coefficientSaison()` faisait planter tout le calcul des prix ; repéré par notre script de vérification (commit `d6336e4`).
