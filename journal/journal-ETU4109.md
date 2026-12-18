@@ -21,6 +21,11 @@
 | 10 | 18/12 13h40 | 2 | Branchement de `refus()` dans `POST /devis` | `f136604` | 15 essais du niveau 1 toujours conformes ; Vanille 24→27/12/2027 : refus 5 nuits ; 14→16/07/2027 : refus 3 nuits ; 20→23/12/2027 : accepté | Le contrôleur appelait `verifier()` seul, R7 ne s'affichait jamais |
 | 11 | 18/12 14h04 | 2 | Affichage du devis complet dans `POST /devis` | `9c71b77` | — | L'appel à `Devis::calculer()` ne suivait pas la signature de B : erreur 500 sur toute demande valide |
 | 12 | 18/12 14h06 | 2 | Correction de l'appel au calcul du devis | `e0acb1d` | Exemples A, B, C, D, D2, E, F, G, H du sujet : nuits, sous-total, remise, net, taxe, acompte conformes ; prix des nuits 180 000 / 216 000 / 324 000 ; séjour minimal 24→27/12 refus, 14→16/07 refus, 20→23/12 accepté ; refus du niveau 1 toujours affichés | Lignes du devis construites à partir du résultat de `Devis::calculer()` ; capture `niveau2-devis-fidelite.png` (exemple D) |
+| 13 | 18/12 14h33 | 3 | Table de décision de l'annulation dans `NOTES.md` | `52de68f` | — | Faite avant le code : une ligne par palier, pour les deux saisons |
+| 14 | 18/12 14h38 | 3 | Calcul de la pénalité (R13, R14) | `0e2ff9d` | Rakoto : 0 / 136 800 / 319 200 ; août : 0 / 1 020 600 / 1 020 600 / 1 458 000 | Seuils doublés si la nuit d'arrivée est en haute saison |
+| 15 | 18/12 14h51 | 3 | Annulation logique et route `POST /annuler/@id` | `dc4d177` | Annulation de la n° 3 le 03/01/2027 : pénalité 136 800, remboursement 200 | Oubli de `use PDO;` dans `Annulation.php` : erreur de type au premier appel, corrigé avant le commit |
+| 16 | 18/12 14h51 | 3 | Réponses aux questions 5 et 6 dans `NOTES.md` | `081a16e` | — | Question 5 : seule la nuit d'arrivée compte ; question 6 : informations perdues avec un `DELETE` |
+| 17 | 18/12 15h00 | 3 | Jeux d'essai du niveau 3 et capture d'une annulation | (ce commit) | Rakoto 27/12, 03/01, 05/01 conformes ; août 13/07, 28/07, 06/08, 07/08 conformes (réservation insérée directement, `/reserver` pas encore fait) ; refus : inconnue, déjà annulée, séjour terminé, date invalide ; après annulation, Ylang 10→14/01 de nouveau disponible ; séjour annulé non compté pour la fidélité | Capture `niveau3-annulation.png` |
 
 ## Relectures croisées
 
