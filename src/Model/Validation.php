@@ -4,9 +4,37 @@ declare(strict_types=1);
 namespace Bungalows\Model;
 
 use Bungalows\Dates;
+use PDO;
+use Bungalows\Model\ReservationModel;
 
 final class Validation {
     public const NUITS_MAX = 30;
+
+    public static function bungalow (PDO $db, int $id) : ?array {
+        $requete = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+        $requete->execute([$id]);
+        $ligne = $requete->fetch();
+        return $ligne === false ? null : $ligne;
+    }
+
+    public static function refus (PDO $db, array $demande, string $jour) : array {
+        $erreurs = self::verifier($demande, self::bungalow($db, $demande['id_bungalow']), $jour);
+        if ($erreurs !== []) {
+            return $erreurs;
+        }
+
+        $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+
+        $minimum = Tarif::sejourMinimal($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = sprintf('Séjour trop court : %d nuits minimum pour ces dates.', $minimum);
+        }
+
+        if (!(new ReservationModel())->estLibre($demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+            $erreurs[] = 'Bungalow indisponible : déjà réservé ou fermé sur cette période.';
+        }
+        return $erreurs;
+    }
 
     public static function verifierDates (string $arrivee, string $depart, string $jour) : ?string {
         if (Dates::lire($jour) === null) {
@@ -65,6 +93,4 @@ final class Validation {
     public static function places (int $adultes, int $enfants) : int {
         return $adultes + intdiv($enfants + 1, 2);
     }
-
-
 }
