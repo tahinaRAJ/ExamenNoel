@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Bungalows\Model;
+use Bungalows\Dates;
 class Devis
 {
     public static function pourcentageDuree(int $nbNuits): int
@@ -46,6 +47,14 @@ class Devis
     public static function taxe(int $adultes, int $nbNuits): int
     {
         return 2000 * $adultes * min($nbNuits, 7);
+    }
+
+    public static function acompte(int $net, string $arrivee, string $jour): int
+    {
+        if (Dates::ecartJours($jour, $arrivee) < 7) {
+            return $net;
+        }
+        return min($net, intdiv($net * 30 + 99999, 100000) * 1000);
     }
 
 }
