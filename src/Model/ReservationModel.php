@@ -7,9 +7,9 @@ class ReservationModel
 {
     private PDO $db;
 
-    public function __construct()
+    public function __construct(?PDO $db = null)
     {
-        $this->db = Base::ouvrir();
+        $this->db = $db ?? Base::ouvrir();
     }
 
     public function estLibre(int $idBungalow, string $arrivee, string $depart, ?int $ignorerId = null): bool
@@ -47,5 +47,39 @@ class ReservationModel
             'jour' => $jour,
         ]);
         return (int) $req->fetchColumn();
+    }
+
+    public function reserver(array $demande, array $devis, string $jour): bool
+    {
+        $this->db->exec('BEGIN IMMEDIATE');
+        try {
+            if (!$this->estLibre($demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+                $this->db->exec('ROLLBACK');
+                return false;
+            }
+
+            $req = $this->db->prepare('INSERT INTO reservation
+                (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, statut, net, taxe, verse, cree_le)
+                VALUES (:bungalow, :nom, :email, :arrivee, :depart, :adultes, :enfants, \'CONFIRMEE\', :net, :taxe, :verse, :jour)');
+            $req->execute([
+                'bungalow' => $demande['id_bungalow'],
+                'nom' => $demande['nom_client'],
+                'email' => $demande['email'],
+                'arrivee' => $demande['arrivee'],
+                'depart' => $demande['depart'],
+                'adultes' => $demande['adultes'],
+                'enfants' => $demande['enfants'],
+                'net' => $devis['net'],
+                'taxe' => $devis['taxe'],
+                'verse' => $devis['acompte'],
+                'jour' => $jour,
+            ]);
+
+            $this->db->exec('COMMIT');
+            return true;
+        } catch (\Throwable $e) {
+            $this->db->exec('ROLLBACK');
+            throw $e;
+        }
     }
 }

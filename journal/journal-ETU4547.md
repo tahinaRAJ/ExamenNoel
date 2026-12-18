@@ -21,6 +21,13 @@
 | 10 | 18/12 13h30 | 2 | Acompte (R12) | `9b8105e` | A : 184 000 ; G : net entier | |
 | 11 | 18/12 13h32 | 2 | Calcul complet du devis | `e130faf` | Cas A à H : conformes | |
 | 12 | 18/12 13h36 | 2 | Réponse à la question 3 | `62344b1` | Relecture | |
+| 13 | 18/12 14h38 | 3 | Connexion PDO optionnelle dans `ReservationModel` | `a4f9215` | `GET /` et `POST /devis` inchangés | Nécessaire pour les deux connexions de `concurrence.php` |
+| 14 | 18/12 14h41 | 3 | Réservation sûre `reserver()` (R15) | `1a0eb2c` | Verrou tenu : 2e connexion refusée ; après `COMMIT` : occupé ; exception : `ROLLBACK` | |
+| 15 | 18/12 14h43 | 3 | Contrôleur de réservation | `9630014` | Relecture | |
+| 16 | 18/12 14h45 | 3 | Route `POST /reserver` | `f7ef189` | Vanille 10→15 août 2027 : net 1 458 000, taxe 20 000, versé 438 000 ; 2e fois : refus | |
+| 17 | 18/12 14h50 | 3 | Script `concurrence.php` | `4d16566` | (a) 2 réservations ; (b) 1 seule | Base temporaire, `data/` non modifié |
+| 18 | 18/12 14h52 | 3 | Question 7 et architecture du niveau 3 | `8ba8be6` | Relecture | |
+| 19 | 18/12 14h52 | 3 | Vérification de R9 | `1a0eb2c` | Séjour futur : 0 ; annulé : 0 ; départ le jour même : compté | Aucune modification de `sejoursTermines()` |
 
 ## Relectures croisées
 
