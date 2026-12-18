@@ -10,8 +10,8 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 12h38 | Claude Code, Opus 5.5 | Exécution des jeux d'essai du niveau 1 et captures d'écran de la page | Gardée | — | 15 essais du sujet conformes + 5 cas limites ; captures relues | `43986e1` |
+| 2 | 14h06 | Claude Code, Opus 5.5 | Exécution des jeux d'essai du niveau 2 (exemples A à H, prix des nuits, séjour minimal) et capture d'un devis | Gardée | — | Montants comparés au tableau du sujet : tous conformes ; capture relue | `31ebd02` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
