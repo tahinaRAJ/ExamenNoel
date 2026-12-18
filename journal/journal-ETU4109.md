@@ -38,14 +38,14 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `6308afb`, `f02b218` | Disponibilité correcte : comparaisons strictes, seulement `CONFIRMEE`, fermetures prises en compte, paramètres liés ; `ignorerId` vérifié (Ylang 10→14 libre en ignorant la n° 3, occupé sinon). Remarque : `ReservationModel` et `BungalowModel` ouvrent chacun leur propre connexion dans le constructeur ; pour R15, la vérification et l'insertion devront utiliser la même connexion dans la même transaction `BEGIN IMMEDIATE`, donc il faudra pouvoir passer le `PDO` au constructeur. Détail : le refus affiche « occupé » aussi pour une fermeture (Vanille 2→4 mars), « occupé ou fermé » serait plus clair | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `6308afb`, `f02b218` | Disponibilité correcte : comparaisons strictes, seulement `CONFIRMEE`, fermetures prises en compte, paramètres liés ; `ignorerId` vérifié (Ylang 10→14 libre en ignorant la n° 3, occupé sinon). Remarque : `ReservationModel` et `BungalowModel` ouvrent chacun leur propre connexion dans le constructeur ; pour R15, la vérification et l'insertion devront utiliser la même connexion dans la même transaction `BEGIN IMMEDIATE`, donc il faudra pouvoir passer le `PDO` au constructeur. Détail : le refus affiche « occupé » aussi pour une fermeture (Vanille 2→4 mars), « occupé ou fermé » serait plus clair | `a4f9215` : `ReservationModel` accepte maintenant le `PDO` dans son constructeur |
+| 2 | `bf1cc0e`, `9441ad4`, `9b8105e`, `e130faf` | Calcul du devis correct : aucun `float`, arrondis avec `intdiv`, égalité des remises gagnée par la longue durée, fidélité à 0 en haute saison, taxe sur 7 nuits au plus, acompte arrondi au millier supérieur et limité au net ; exemples A à H conformes. Remarque : `calculer()` crée un `ReservationModel` sans lui passer le `PDO`, donc une seconde connexion pour compter les séjours terminés ; dans `/reserver`, ce comptage se fait hors de la transaction | |
+| 3 | `1a0eb2c`, `f7ef189`, `4d16566` | `reserver()` correct : `BEGIN IMMEDIATE` avant la vérification, `ROLLBACK` en cas de refus et dans le `catch`, même connexion pour la vérification et l'insertion ; double réservation refusée sur la page ; `concurrence.php` : 2 réservations sans verrou, 1 seule avec `reserver()`. Remarque : si la base reste verrouillée au-delà du délai d'attente, l'exception remonte jusqu'à une erreur 500 ; un message « réessayez » serait plus clair pour le client | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 1 | `niveau-1` | — (posée par B) |
+| 2 | `niveau-2` | — (posée par B) |
 | 3 | `niveau-3` | |
