@@ -26,9 +26,9 @@
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : Claude Code annonçait un séjour minimal égal à une nuit pour le séjour du vingt au vingt trois décembre. En relisant les règles de saison et de séjour minimal, nous avons vu que ces nuits sont en haute saison dès le quinze décembre, donc le minimum est de trois nuits.
+2. Une chose comprise grâce à elle : BEGIN IMMEDIATE prend le verrou avant la vérification de disponibilité, donc un second client attend la fin de la transaction et voit ensuite le bungalow occupé. Un BEGIN simple ne prend le verrou que pendant la première insertion, donc trop tard.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : la disponibilité. Deux séjours se chevauchent si chacun commence avant la fin du second, avec des comparaisons strictes pour accepter une arrivée le jour du départ précédent.
 
 ## Déclaration
 

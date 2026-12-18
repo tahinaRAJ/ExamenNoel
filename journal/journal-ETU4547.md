@@ -35,14 +35,14 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `3b50fef` | `Validation.php` correct sur les 15 essais du niveau 1 (date invalide seule, refus cumulés)||
-| 2 | | | |
-| 3 | | | |
+| 1 | `3b50fef` | `Validation.php` correct sur les 15 essais du niveau 1 (date invalide seule, refus cumulés) | Aucune : code correct, rien à modifier |
+| 2 | `391a08a`, `4ea46aa`, `9652555` | `Tarif` correct : saisons avec bornes incluses (hiver à cheval sur deux années), week-end multiplié avec la saison, arrondi avec `intdiv` ; cas A à H et séjour minimal conformes. Remarque : `Validation::bungalow()` refait la requête de `BungalowModel::trouver()`, qui n'est plus appelée : garder une seule des deux | Aucune : les deux méthodes donnent le même résultat, choix laissé pour après la livraison |
+| 3 | `0e2ff9d`, `dc4d177` | `Annulation` correcte sur les 7 essais du sujet et les refus (inconnue, déjà annulée, séjour terminé) ; seuils doublés sur la seule nuit d'arrivée ; `UPDATE ... WHERE statut = 'CONFIRMEE'` + `rowCount()` empêche une double annulation. Remarque : `annuler()` lit la table `reservation` directement au lieu de passer par `ReservationModel` | Aucune : comportement correct, accès direct conservé |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `6212396` |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | `be6708c` |
 | 3 | `niveau-3` | |
