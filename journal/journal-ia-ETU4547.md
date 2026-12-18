@@ -10,8 +10,15 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 11h25 | Claude Code, Opus 5.5 | Nettoyage du squelette Flight inutilisé | Modifiée | Gardé seulement `Model/` et `Controller/` vides | `GET /` : 200 | `5951ccd` |
-| 2 | 11h50 | Claude Code, Opus 5.5 | Correction du constructeur de `ReservationModel` | Modifiée | Connexion avec `Base::ouvrir()` dans le constructeur | `php -l`, relecture | `6308afb` |
+| 1 | 11h05 | Claude Code, Opus 5.5 | Explication : résumé des exigences de la gérante | Gardée | Aucune | Relecture avec l'énoncé | — |
+| 2 | 11h15 | Claude Code, Opus 5.5 | Explication : organisation de `src/` (sous-dossiers, Model/Controller, impact sur Flight) | Gardée | Choix de Model et Controller seulement | Relecture | — |
+| 3 | 11h25 | Claude Code, Opus 5.5 | Nettoyage du squelette Flight inutilisé | Modifiée | Gardé seulement `Model/` et `Controller/` vides | `GET /` : 200 | `5951ccd` |
+| 4 | 11h35 | Claude Code, Opus 5.5 | Explication : étapes du niveau 1 pour la personne B | Gardée | Aucune | Relecture avec l'énoncé | — |
+| 5 | 11h50 | Claude Code, Opus 5.5 | Correction du constructeur de `ReservationModel` | Modifiée | Connexion avec `Base::ouvrir()` dans le constructeur | `php -l`, relecture | `6308afb` |
+| 6 | 11h52 | Claude Code, Opus 5.5 | Explication : rôle de `__construct` et où il est appelé | Gardée | Aucune | Relecture | — |
+| 7 | 11h55 | Claude Code, Opus 5.5 | Fonctions requises au niveau 1 (noms à convenir avec A) | Modifiée | Adapté à `Validation::verifier()` de A | Relecture avec A | — |
+| 8 | 13h00 | Claude Code, Opus 5.5 | Explication : étapes du niveau 2 pour la personne B | Gardée | Aucune | Relecture avec l'énoncé | — |
+| 9 | 13h20 | Claude Code, Opus 5.5 | Fonctions requises au niveau 2 (`Devis`, `sejoursTermines`) | Modifiée | Adapté à `Tarif::detailNuits()` et `contientHauteSaison()` de A | Relecture avec A | — |
 
 ## Bilan personnel (trois à cinq lignes)
 
