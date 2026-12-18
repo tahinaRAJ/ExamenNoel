@@ -10,9 +10,8 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h25 | Claude Code, Opus 5.5 | Nettoyage du squelette Flight inutilisé | Modifiée | Gardé seulement `Model/` et `Controller/` vides | `GET /` : 200 | `5951ccd` |
+| 2 | 11h50 | Claude Code, Opus 5.5 | Correction du constructeur de `ReservationModel` | Modifiée | Connexion avec `Base::ouvrir()` dans le constructeur | `php -l`, relecture | `6308afb` |
 
 ## Bilan personnel (trois à cinq lignes)
 
