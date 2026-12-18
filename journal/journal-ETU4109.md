@@ -9,9 +9,9 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 11h57 | 1 | Contrôle des dates (R1) | `0519089` | 2027-02-30 : refus date invalide ; 2027-2-10 : refus ; 10→10 : refus départ ; arrivée 2026-12-10 : refus passé ; arrivée le jour même : acceptée | Bogue trouvé avant le commit : l'arrivée était testée deux fois et le départ jamais, corrigé |
+| 2 | 18/12 12h05 | 1 | Durée et adulte (R4) | `29b1698` | 10/02→13/03 (31 nuits) : refus ; 10/02→12/03 (30 nuits) : accepté ; Vanille 0/1 : refus adulte | Ajout du refus des enfants négatifs (cas limite, envoi par curl) |
+| 3 | 18/12 12h15 | 1 | Capacité (R3) | `3b50fef` | Ylang 2/1 : refus (3 pour 2) ; Vanille 2/4 : accepté ; Vanille 2/5 : refus (5 pour 4) | Arrondi supérieur avec intdiv(enfants + 1, 2) ; fautes des messages corrigées |
 
 ## Relectures croisées
 
