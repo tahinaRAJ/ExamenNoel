@@ -6,6 +6,8 @@ namespace Bungalows\Model;
 use Bungalows\Dates;
 
 final class Validation {
+    public const NUITS_MAX = 30;
+
     public static function verifierDates (string $arrivee, string $depart, string $jour) : ?string {
         if (Dates::lire($jour) === null) {
             return 'Date du jour invalide.';
@@ -37,6 +39,20 @@ final class Validation {
             return [$erreurDate];
         }
 
-        return [];
+        $erreurs = [];
+
+        if (Dates::ecartJours($demande['arrivee'], $demande['depart']) > self::NUITS_MAX) {
+            $erreurs [] = 'Séjours trop long : ' . self::NUITS_MAX . ' nuits au plus';
+        }
+
+        if ($demande['adultes'] < 1) {
+            $erreurs [] = 'Il faut au moins un adulte.';
+        }
+
+        if ($demande['enfants'] < 0) {
+            $erreurs [] = 'Le nombre d\' enfants ne peut pas être négatif.';
+        }
+
+        return $erreurs;
     }
 }
