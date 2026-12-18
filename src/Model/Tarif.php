@@ -55,4 +55,14 @@ final class Tarif {
         }
         return $detail;
     }
+
+    public static function sejourMinimal (array $nuits) : int {
+        foreach ($nuits as $nuit) {
+            $md = substr($nuit, 5);
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5;
+            }
+        }
+        return self::contientHauteSaison($nuits) ? 3 : 1;
+    }
 }
