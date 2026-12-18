@@ -26,6 +26,8 @@
 | 15 | 18/12 14h51 | 3 | Annulation logique et route `POST /annuler/@id` | `dc4d177` | Annulation de la n° 3 le 03/01/2027 : pénalité 136 800, remboursement 200 | Oubli de `use PDO;` dans `Annulation.php` : erreur de type au premier appel, corrigé avant le commit |
 | 16 | 18/12 14h51 | 3 | Réponses aux questions 5 et 6 dans `NOTES.md` | `081a16e` | — | Question 5 : seule la nuit d'arrivée compte ; question 6 : informations perdues avec un `DELETE` |
 | 17 | 18/12 15h00 | 3 | Jeux d'essai du niveau 3 et capture d'une annulation | (ce commit) | Rakoto 27/12, 03/01, 05/01 conformes ; août 13/07, 28/07, 06/08, 07/08 conformes (réservation insérée directement, `/reserver` pas encore fait) ; refus : inconnue, déjà annulée, séjour terminé, date invalide ; après annulation, Ylang 10→14/01 de nouveau disponible ; séjour annulé non compté pour la fidélité | Capture `niveau3-annulation.png` |
+| 18 | 18/12 15h03 | 3 | Fusion de `personne-A` dans `dev` avec `/reserver` de B | `fbdddeb` | Réservation Vanille 10→15/08/2027 : net 1 458 000, taxe 20 000, versé 438 000 ; même séjour une 2e fois : refus ; annulations 13/07, 28/07, 06/08, 07/08 conformes ; réservation recréée après annulation : acceptée | Conflits sur `index.php` et `NOTES.md` : les deux routes et les deux lignes d'architecture gardées |
+| 19 | 18/12 15h05 | 3 | Capture d'une réservation | (ce commit) | Message de confirmation et réservation n° 11 dans le tableau | Capture `niveau3-reservation.png` |
 
 ## Relectures croisées
 
