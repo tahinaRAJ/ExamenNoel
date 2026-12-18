@@ -43,4 +43,9 @@ class Devis
         return ['type' => $type, 'pourcentage' => $pct, 'montant' => intdiv($sousTotal * $pct + 50, 100)];
     }
 
+    public static function taxe(int $adultes, int $nbNuits): int
+    {
+        return 2000 * $adultes * min($nbNuits, 7);
+    }
+
 }
