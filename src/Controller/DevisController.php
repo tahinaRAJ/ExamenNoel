@@ -1,26 +1,30 @@
 <?php
 declare(strict_types=1);
+
 namespace Bungalows\Controller;
+
 use Bungalows\Base;
+use Bungalows\Model\Devis;
 use Bungalows\Model\Validation;
-class DevisController
+
+/** Route POST /devis : contrôle la demande, puis affiche les refus ou le devis. */
+final class DevisController
 {
     public static function devis(): void
     {
+        $db = Base::ouvrir();
         $demande = demande();
         $jour = jourDuFormulaire();
-
-        // R1, R3, R4 puis, si la demande est valide, R7 et R2 (procédure 2.4)
-        $erreurs = Validation::refus(Base::ouvrir(), $demande, $jour);
-
-        page([
-            'saisie' => $demande,
-            'resultat' => [
-                'erreurs' => $erreurs,
-                'lignes' => $erreurs === [] ? [['Résultat', 'Demande acceptable']] : [],
-                'detail' => [],
-                'reservable' => false,
-            ],
-        ]);
+        $erreurs = Validation::refus($db, $demande, $jour);
+        if ($erreurs !== []) {
+            page(['saisie' => $demande, 'resultat' => ['erreurs' => $erreurs]]);
+            return;
+        }
+        $devis = Devis::calculer($db, $demande, Validation::bungalow($db, $demande['id_bungalow']), $jour);
+        page(['saisie' => $demande, 'resultat' => [
+            'lignes' => $devis['lignes'],
+            'detail' => $devis['detail'],
+            'reservable' => true,
+        ]]);
     }
 }
